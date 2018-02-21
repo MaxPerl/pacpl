@@ -703,8 +703,8 @@ distclean: clean
 uninstall: uninstall-plugins
 	$(RM) $(DESTDIR)$(bindir)/pacpl
 	$(RM) $(MAN_DIR)/pacpl.1.gz
-	$(RM) -r $(CONF_DIR)
-	$(RM) -r $(DOC_DIR)
+	$(RM) -r $(CONF_DIR)/pacpl
+	$(RM) -r $(DOC_DIR)/pacpl
 	$(RM) -r $(DESTDIR)$(pkgdatadir)
 
 uninstall-plugins:

@@ -4,6 +4,12 @@
 
 * updated version to 5.1.1
 
+% incorporated patches from Paulo Marcel Coelho Aragão
+	- fix blank WMA tags
+	- fix decoder not working for WMA
+	- fix overwrite check to act more appropriately
+	- fix DEFOPTS = 0 to work as intended
+
 % incoporated patches from Reuben Thomas (rrt@sc3d.org)
 	- fix installaton under different prefix and/or DESTDIR
 	- fix hardwired pathes in pacpl

@@ -175,7 +175,7 @@ if ($conf_file and -e $conf_file) {
     foreach (@conf_opts) {
         chomp;
         my ($k, $v) = split(/\s*=\s*/);
-            $config{$k} = $v if exists($config{$k}) and $v;
+            $config{$k} = $v if exists($config{$k}) and length($v);
             say "$lang{debug} $k = $v" if $debug == 1 and exists($config{$k});
     }
 }
@@ -2209,7 +2209,7 @@ foreach my $fork (@ffmpeg_forks) {
       $run{$codec}{DEFAULT_DECODER}      = $fork;
       $run{$codec}{ENCODER}{$fork}{NAME} = $fork;
       $run{$codec}{DECODER}{$fork}{NAME} = $fork;
-      $run{$codec}{DECODER}{$fork}{DSTR} = sub {"-y %i $dopts %o"};
+      $run{$codec}{DECODER}{$fork}{DSTR} = sub {"-y -i %i $dopts %o"};
       $run{$codec}{ENCODER}{$fork}{ESTR} = sub {"-y -i %i $eopts -ab $bitrate.k -ar $freq -ac $channels %o"};
       $run{$codec}{TAGS}{READ}           = 0;
       $run{$codec}{TAGS}{WRITE}          = 0;
@@ -2343,7 +2343,7 @@ sub proc_files {
                    $encoder = $run{$to}{DEFAULT_ENCODER} if not $my_encoder;
                    $decoder = $run{$if}{DEFAULT_DECODER} if not $my_decoder;
               
-               if (-e "$file.$to" and not $overwrite) {
+               if (-e "$dir/$file.$to" and not $overwrite) {
                    pnotice("overwrite","$file.$to",1);
                    $total_failed++;
                    next;
@@ -2965,13 +2965,13 @@ when (/^ape$|^mpc$|^mpp$|^wv$/)	{
                  when (/^wma$/) {
                                         my $wma_tag = $tag_module->scan_tags($in_file)->{tags};
 
-                                           $tag_name{title}   = $wma_tag->{TITLE}       if $wma_tag->{TITLE};
-                                           $tag_name{track}   = $wma_tag->{TRACKNUMBER} if $wma_tag->{TRACKNUMBER};
-                                           $tag_name{artist}  = $wma_tag->{AUTHOR}      if $wma_tag->{AUTHOR};
-                                           $tag_name{album}   = $wma_tag->{ALBUMTITLE}  if $wma_tag->{ALBUMTITLE};
-                                           $tag_name{comment} = $wma_tag->{DESCRIPTION} if $wma_tag->{DESCRIPTION};
-                                           $tag_name{year}    = $wma_tag->{YEAR}        if $wma_tag->{YEAR};
-                                           $tag_name{genre}   = $wma_tag->{GENRE}       if $wma_tag->{GENRE};
+                                           $tag_name{title}   = $wma_tag->{Title}		if $wma_tag->{Title};
+                                           $tag_name{track}   = $wma_tag->{'WM/TrackNumber'}	if $wma_tag->{'WM/TrackNumber'};
+                                           $tag_name{artist}  = $wma_tag->{'WM/AlbumArtist'}	if $wma_tag->{'WM/AlbumArtist'};
+                                           $tag_name{album}   = $wma_tag->{'WM/AlbumTitle'}	if $wma_tag->{'WM/AlbumTitle'};
+					    $tag_name{comment} = $wma_tag->{'WM/Description'}	if $wma_tag->{'WM/Description'};
+                                           $tag_name{year}    = $wma_tag->{'WM/Year'}		if $wma_tag->{'WM/Year'};
+                                           $tag_name{genre}   = $wma_tag->{'WM/Genre'}		if $wma_tag->{'WM/Genre'};
                             
                                         return 0;
                                 }
