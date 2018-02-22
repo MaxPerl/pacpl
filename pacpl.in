@@ -79,10 +79,9 @@ my
    $taginfo,
 );
 
-# name, version & icon information
+# name and version
 my $name      = "Perl Audio Converter";
 my $version   = "5.1.1";
-my $icon_path = "/etc/pacpl/pacpl.png";
 
 # If these options are toggled,  messages/errors will be displayed 
 # via kdialog or zenity/notify-send (depending on environment)
@@ -140,6 +139,9 @@ my $po_dir    = "@pkgdatadir@/locale";
 my $mod_dir   = "$conf_path/modules";
 
 my $conf_file;
+
+# Icon path
+my $icon_path = "$conf_path/pacpl.png";
 
 # load the appropriate locale file
 load_lang();
@@ -2969,7 +2971,7 @@ when (/^ape$|^mpc$|^mpp$|^wv$/)	{
                                            $tag_name{track}   = $wma_tag->{'WM/TrackNumber'}	if $wma_tag->{'WM/TrackNumber'};
                                            $tag_name{artist}  = $wma_tag->{'WM/AlbumArtist'}	if $wma_tag->{'WM/AlbumArtist'};
                                            $tag_name{album}   = $wma_tag->{'WM/AlbumTitle'}	if $wma_tag->{'WM/AlbumTitle'};
-					    $tag_name{comment} = $wma_tag->{'WM/Description'}	if $wma_tag->{'WM/Description'};
+                                           $tag_name{comment} = $wma_tag->{'WM/Description'}	if $wma_tag->{'WM/Description'};
                                            $tag_name{year}    = $wma_tag->{'WM/Year'}		if $wma_tag->{'WM/Year'};
                                            $tag_name{genre}   = $wma_tag->{'WM/Genre'}		if $wma_tag->{'WM/Genre'};
                             
@@ -2991,7 +2993,6 @@ sub write_tags {
     given ($out_format) {
 
        when (/^mp3$|^mp3hd$/) {
-                                  $tag_m = MP3::Tag->config(write_v24 => 'YES');
                                   $tag_m = MP3::Tag->new("$out_file");
                             
                                   # ID3v2 Tags
