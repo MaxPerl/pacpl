@@ -9,6 +9,7 @@
 	- fix decoder not working for WMA
 	- fix overwrite check to act more appropriately
 	- fix DEFOPTS = 0 to work as intended
+	+ added alac-decoder support for .mp4 files
 
 % incoporated patches from Reuben Thomas (rrt@sc3d.org)
 	- fix installaton under different prefix and/or DESTDIR
