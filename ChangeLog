@@ -1,8 +1,8 @@
 =================
-[**** 5.1.1 ****]
+[**** 6.1.0 ****]
 =================
 
-* updated version to 5.1.1
+* updated version to 6.1.0
 
 % incorporated patches from Paulo Marcel Coelho Aragão
 	- fix blank WMA tags
@@ -10,6 +10,8 @@
 	- fix overwrite check to act more appropriately
 	- fix DEFOPTS = 0 to work as intended
 	+ added alac-decoder support for .mp4 files
+	+ added .gitignore
+	% fixed handling of m4a (AAC) codec handling
 
 % incoporated patches from Reuben Thomas (rrt@sc3d.org)
 	- fix installaton under different prefix and/or DESTDIR
