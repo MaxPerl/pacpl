@@ -2714,7 +2714,7 @@ sub get_visual_opts {
     my ($to_fmt,$od) = @_;
 
        # escape illegal characters in output directory name
-       $od =~ s/('|\(|\)|"|\\)/\\$1/g;
+       $od =~ s/( |'|\(|\)|"|\\)/\\$1/g;
 
        $outdir    = `kdialog --getexistingdirectory $od` if $config{KDE_DIR} == 1 and $kde;
        $outdir    = `zenity --title \"$lang{gui_outdir}\" --file-selection --directory --filename=\`pwd\`` if $config{ZEN_DIR} == 1 and $gnome;

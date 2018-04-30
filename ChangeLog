@@ -4,6 +4,9 @@
 
 * updated version to 6.1.0
 
+% fixed kdialog ouput directory space issue 
+  thanks to Jeremy Rehbaum (JRehbaum@juno.com)
+
 % incorporated patches from Paulo Marcel Coelho Aragão
 	- fix blank WMA tags
 	- fix decoder not working for WMA
