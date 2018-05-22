@@ -1,4 +1,12 @@
 =================
+[**** 6.1.1 ****]
+=================
+
+% incorporated patches from Paulo Marcel Coelho Aragao
+	- added ability to decode dsf files
+
+
+=================
 [**** 6.1.0 ****]
 =================
 

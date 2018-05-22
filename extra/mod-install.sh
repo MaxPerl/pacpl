@@ -2,6 +2,8 @@
 #
 # Run this script to install the required modules for 
 # the Perl Audio Converter.
+#
+# Update: Make sure cpan has already been initizlized before running this script
 
 perl -MCPAN -e 'install Parse::RecDescent'
 perl -MCPAN -e 'install Devel::Symdump'

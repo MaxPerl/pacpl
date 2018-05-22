@@ -6,6 +6,8 @@
 # utilizing the application
 #
 # run this script using: sudo sh ./mod-install-kubuntu.sh
+#
+# Update: Make sure cpan has already been initizlized before running this script
 
 echo ""
 echo ""
