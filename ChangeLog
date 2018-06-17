@@ -4,7 +4,13 @@
 
 % incorporated patches from Paulo Marcel Coelho Aragao
 	- added ability to decode dsf files
+	- implemented String::ShellQuote
+	- patch to show total failures (if any) as exit code
 
+% renamed mod-install-ubuntu.sh to mod-install-debian.sh
+% renamed Changelog.txt back to Changelog
+
++ added String::ShellQuote to mod-install scripts in extra
 
 =================
 [**** 6.1.0 ****]

@@ -5,7 +5,7 @@
 # & decoders which you will find useful while
 # utilizing the application
 #
-# run this script using: sudo sh ./mod-install-kubuntu.sh
+# run this script using: sudo sh ./mod-install-debian.sh
 #
 # Update: Make sure cpan has already been initizlized before running this script
 
@@ -22,6 +22,7 @@ sudo apt-get install libvorbis-dev \
                      libmp3-tag-perl \
                      libaudio-scan-perl \
                      libaudio-flac-header-perl \
+		     libstring-shellquote-perl \
                      libparallel-forkmanager-perl 
                      
 # install some default encoders / decoders
