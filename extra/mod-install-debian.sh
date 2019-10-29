@@ -42,13 +42,11 @@ sudo apt-get install vorbis-tools \
 		     mplayer \
 		     cdparanoia \
 		     flac \
-		     faac \
 		     faad \
 		     opus-tools \
 		     sndfile-programs \
 		     speex \
 		     wavpack \
-		     aften \
 		     perl-doc
 
 echo ""

@@ -2,7 +2,7 @@
 #
 #  Perl Audio Converter
 #
-#  Copyright (C) 2005-2018 Philip Lyons (vorzox@gmail.com)
+#  Copyright (C) 2005-2019 Philip Lyons (vorzox@gmail.com)
 #
 #    This program is free software; you can redistribute it and/or modify
 #    it under the terms of the GNU General Public License as published by
@@ -82,7 +82,7 @@ my
 
 # name and version
 my $name      = "Perl Audio Converter";
-my $version   = "6.1.1";
+my $version   = "6.1.2";
 
 # If these options are toggled,  messages/errors will be displayed 
 # via kdialog or zenity/notify-send (depending on environment)
@@ -2993,7 +2993,7 @@ sub read_tags {
                                 }
 
           when (/^flac$|^fla$/) {
-                                       my $flac_tag = Audio::Scan->scan_tags($in_file)->{tags};
+                                       my $flac_tag = Audio::FLAC::Header->scan_tags($in_file)->{tags};
 
                                           $tag_name{title}   = $flac_tag->{TITLE}       if $flac_tag->{TITLE};
                                           $tag_name{track}   = $flac_tag->{TRACKNUMBER} if $flac_tag->{TRACKNUMBER};
@@ -3481,7 +3481,7 @@ sub version {
 say "
 $name - $version
 
-Copyright (C) 2005-2018 Philip Lyons
+Copyright (C) 2005-2019 Philip Lyons
 
 This is free software.  You may redistribute copies of it under the terms of
 the GNU General Public License <http://www.gnu.org/licenses/gpl.html>.
@@ -3642,7 +3642,7 @@ It supports the following audio formats:
 ========================================
 
 3G2, 3GP, 8SVX, AAC, AC3, ADTS, AIFF, AL, AMB, AMR, APE, AU, 
-AVR, BONK, CAF, CDR, CVU, DAT, DFS, DTS, DVMS, F32, F64, FAP, FLA, 
+AVR, BONK, CAF, CDR, CVU, DAT, DSF, DTS, DVMS, F32, F64, FAP, FLA, 
 FLAC, FSSD, GSRT, HCOM, IMA, IRCAM, LA, MAT, MAUD, MAT4, MAT5, 
 M4A, MP2, MP3, MP4, MPC, MPP, NIST, OFF, OFR, OFS, OPUS, OGA, 
 OGG, PAF, PRC, PVF, RA, RAM, RAW, RF64, SD2, SF, SHN, SMP, SND, 
@@ -4118,4 +4118,4 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 =head1 AUTHOR
 
-Copyright (C) 2005-2018 Philip Lyons (vorzox@gmail.com)
+Copyright (C) 2005-2019 Philip Lyons (vorzox@gmail.com)
