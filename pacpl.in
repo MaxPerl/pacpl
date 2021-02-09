@@ -2290,7 +2290,7 @@ my @movie_codecs = (
                      "ogm",   "qt",    "vcd",   "vob",   
                      "wmv",   "flv",   "svcd",  "m4v",   
                      "nsv",   "nuv",   "psp",   "smk",
-                     "ogv",   "webm",
+                     "ogv",   "webm",  "vp9",   "mpeg4",
                      
                      # decode only audio formats
                      "vqf",   "tak",
