@@ -1,4 +1,14 @@
 =================
+[**** 6.1.3 ****]
+=================
+
+% fixed the following thanks to Matteo Cypriani (mcy@lm7.fr)
+	% Fix FLAC header decoding
+
+* updated mod-install-debian.sh in extra/ to use apt
+* other small changes and bug fixes
+
+=================
 [**** 6.1.2 ****]
 =================
 
